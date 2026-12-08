@@ -5,101 +5,43 @@ excerpt: "RPM Lab: Team members"
 sitemap: false
 permalink: /team/
 ---
+{% comment %}Content comes from _data/people.csv, which is synced from the "People" tab of the lab spreadsheet.{% endcomment %}
+{% assign director = site.data.people | where: "group", "director" %}
+{% assign phd = site.data.people | where: "group", "phd" %}
+{% assign students = site.data.people | where: "group", "student" %}
+{% assign collaborators = site.data.people | where: "group", "collaborator" %}
+{% assign alumni = site.data.people | where: "group", "alumni" %}
 
 ## Group Members
 
- <!-- **We are  looking for new PhD students to join the team** [(see openings)]({{ site.url }}{{ site.baseurl }}/vacancies) **!** -->
-
-<!-- Jump to [staff](#staff), [Ph.D. students](#master-and-bachelor-students) and [master and bachelor students](#master-and-bachelor-students). -->
-
-<!-- Jump to [staff](#staff), [master and bachelor students](#master-and-bachelor-students), [alumni](#alumni), [administrative support](#administrative-support), [lab visitors](#lab-visitors). -->
-
+{% if director.size > 0 %}
 ### Director
-<div class="row team-grid">
-{% for member in site.data.team_members %}
-  <div class="col-xs-12 col-sm-12 col-md-4">
-    <div class="team-card">
-      <img src="{{ site.url }}{{ site.baseurl }}/images/teampic/{{ member.photo }}"
-           alt="{{ member.name }}" class="team-photo" />
-      <div class="team-body">
-        <h4 class="team-name">{{ member.name }}</h4>
-        {% if member.info %}<p class="team-role"><em>{{ member.info }}</em></p>{% endif %}
-        {% if member.web %}<p class="team-link"><a href="{{ member.web }}">Home page</a></p>{% endif %}
+{% include team_cards.html members=director %}
+{% endif %}
 
-        {% if member.number_educ %}
-        <ul class="team-edu">
-          {% for i in (1..member.number_educ) %}
-            <li>{{ member['education' | append: i] }}</li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-      </div>
-    </div>
-  </div>
-{% endfor %}
-</div>
-
-
-
+{% if phd.size > 0 %}
 ### Ph.D. Students
-<div class="row team-grid">
-{% for member in site.data.phd_students %}
-  <div class="col-xs-12 col-sm-12 col-md-4">
-    <div class="team-card">
-      <img src="{{ site.url }}{{ site.baseurl }}/images/teampic/{{ member.photo }}"
-           alt="{{ member.name }}" class="team-photo" />
-      <div class="team-body">
-        <h4 class="team-name">{{ member.name }}</h4>
-        {% if member.info %}<p class="team-role"><em>{{ member.info }}</em></p>{% endif %}
-        {% if member.web %}<p class="team-link"><a href="{{ member.web }}">Home page</a></p>{% endif %}
+{% include team_cards.html members=phd %}
+{% endif %}
 
-        {% if member.number_educ %}
-        <ul class="team-edu">
-          {% for i in (1..member.number_educ) %}
-            <li>{{ member['education' | append: i] }}</li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-      </div>
-    </div>
-  </div>
-{% endfor %}
-</div>
-
-
-<!-- ### Master and Bachelor Students
-<ul class="simple-list">
-{% for member in site.data.students %}
-  <li>
-    <strong>{{ member.name }}</strong>{% if member.info %} — {{ member.info }}{% endif %}
-  </li>
-{% endfor %}
-</ul> -->
-
+{% if students.size > 0 %}
 ### Master and Bachelor Students
 <ul class="simple-list onecol-inline">
-{% for member in site.data.students %}
+{% for member in students %}
   <li>
     <span class="student-name">{{ member.name }}</span>
-    {% if member.info %}
-      <span class="student-info">{{ member.info | strip_html }}</span>
-    {% endif %}
+    {% if member.role != nil and member.role != "" %}<span class="student-info">{{ member.role | strip_html }}</span>{% endif %}
   </li>
 {% endfor %}
 </ul>
+{% endif %}
 
+{% if collaborators.size > 0 %}
 ### External Collaborators
-<ul class="simple-list">
-{% for member in site.data.external_collaborators %}
-  <li><strong>{{ member.name }}</strong>{% if member.info %} — {{ member.info }}{% endif %}</li>
-{% endfor %}
-</ul>
+{% include name_list.html members=collaborators %}
+{% endif %}
 
-
-
+{% if alumni.size > 0 %}
 ## Alumni
-<ul class="simple-list">
-{% for member in site.data.alumni_members %}
-  <li><strong>{{ member.name }}</strong>{% if member.info %} — {{ member.info }}{% endif %}</li>
-{% endfor %}
-</ul>
+{% include name_list.html members=alumni %}
+{% endif %}

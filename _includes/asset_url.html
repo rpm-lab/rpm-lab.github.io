@@ -1,0 +1,3 @@
+{%- comment -%}Turns a sheet value into a link. Full URLs pass through. Repo paths get the site base URL.{%- endcomment -%}
+{%- assign _p = include.path | strip -%}
+{%- if _p contains "://" -%}{{ _p }}{%- else -%}{{ site.url }}{{ site.baseurl }}/{{ _p | remove_first: "/" }}{%- endif -%}

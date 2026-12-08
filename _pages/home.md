@@ -8,52 +8,20 @@ permalink: /
 
 Welcome to the **R**obotics: **P**erception and **M**anipulation (**RPM**) Lab at the [University of Minnesota - Twin Cities](https://twin-cities.umn.edu/).
 
+{% comment %}Carousel photos come from _data/carousel.csv, which is synced from the "Carousel" tab of the lab spreadsheet.{% endcomment %}
 <div markdown="0" id="carousel" class="carousel slide" data-ride="carousel" data-interval="5000" data-pause="hover" >
-    <!-- Menu -->
     <ol class="carousel-indicators">
-        <li data-target="#carousel" data-slide-to="0" class="active"></li>
-        <li data-target="#carousel" data-slide-to="1"></li>
-        <li data-target="#carousel" data-slide-to="2"></li>
-        <li data-target="#carousel" data-slide-to="3"></li>
-        <li data-target="#carousel" data-slide-to="4"></li>
-        <li data-target="#carousel" data-slide-to="5"></li>
-        <li data-target="#carousel" data-slide-to="6"></li>
-        <li data-target="#carousel" data-slide-to="7"></li>
-        <li data-target="#carousel" data-slide-to="8"></li>
-        <li data-target="#carousel" data-slide-to="9"></li>
-        <!-- <li data-target="#carousel" data-slide-to="6"></li> -->
-        <!-- <li data-target="#carousel" data-slide-to="6"></li> -->
+    {% for pic in site.data.carousel %}
+        <li data-target="#carousel" data-slide-to="{{ forloop.index0 }}"{% if forloop.first %} class="active"{% endif %}></li>
+    {% endfor %}
     </ol>
-
-    <!-- Items -->
     <div class="carousel-inner" markdown="0">
-        <div class="item active">
-            <img src="{{ site.url }}{{ site.baseurl }}/images/carouselpics/2025_RPM_Lab_photo.jpeg" alt="Slide 1" />
+    {% for pic in site.data.carousel %}
+        <div class="item{% if forloop.first %} active{% endif %}">
+            <img src="{% include asset_url.html path=pic.image %}" alt="{% if pic.caption != nil and pic.caption != "" %}{{ pic.caption | escape }}{% else %}Slide {{ forloop.index }}{% endif %}" />
+            {% if pic.caption != nil and pic.caption != "" %}<div class="carousel-caption">{{ pic.caption }}</div>{% endif %}
         </div>
-        <div class="item">
-            <img src="{{ site.url }}{{ site.baseurl }}/images/carouselpics/2024_RPM_Lab_photo.jpg" alt="Slide 2" />
-        </div>
-        <div class="item">
-            <img src="{{ site.url }}{{ site.baseurl }}/images/carouselpics/2023_RPM_Lab_photo_1.jpeg" alt="Slide 3" />
-        </div>
-        <div class="item">
-            <img src="{{ site.url }}{{ site.baseurl }}/images/carouselpics/2023_RPM_Lab_photo_2.jpeg" alt="Slide 4" />
-        </div>
-        <div class="item">
-            <img src="{{ site.url }}{{ site.baseurl }}/images/carouselpics/Teampic.jpeg" alt="Slide 5" />
-        </div>
-        <div class="item">
-            <img src="{{ site.url }}{{ site.baseurl }}/images/carouselpics/HachiTeamPic.jpeg" alt="Slide 6" />
-        </div>
-        <div class="item">
-            <img src="{{ site.url }}{{ site.baseurl }}/images/carouselpics/2023_Hachi_Scholars_Walk.jpg" alt="Slide 7" />
-        </div>
-        <div class="item">
-            <img src="{{ site.url }}{{ site.baseurl }}/images/carouselpics/Zeus_teaser_pic.png" alt="Slide 8" />
-        </div>
-        <div class="item">
-            <img src="{{ site.url }}{{ site.baseurl }}/images/carouselpics/Robotspic.jpeg" alt="Slide 9" />
-        </div>
+    {% endfor %}
     </div>
   <a class="left carousel-control" href="#carousel" role="button" data-slide="prev">
     <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>

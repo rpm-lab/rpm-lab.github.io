@@ -6,8 +6,8 @@
 # 'jekyll serve'. If you change this file, please restart the server process.
 
 # Site settings
-title: The Allan Lab
-email: your-email@domain.com
+title: RPM Lab
+email: kdesingh@umn.edu
 description: > # this means to ignore newlines until "baseurl:"
   Website of the RPM Lab.
 baseurl: ""
