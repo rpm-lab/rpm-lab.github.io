@@ -20,11 +20,12 @@ alumni,9,Tzu-Hsien Lee,MS student in Robotics (thesis),,,yes
 alumni,10,Pranay Junare,MS student in Robotics (capstone),,,yes
 alumni,11,Siddharth Senthilnathan,MS student in Robotics (directed research),,,yes
 alumni,12,Andrew Liao,MS student in Robotics (thesis) -> Honeywell Aerospace,,,yes
-alumni,13,Zhuoli Xie,MS student in Robotics (research volunteer),,,yes
-student,14,Alex Berg,MS student in Robotics (directed research / capstone),,,yes
-student,15,Nitish Venugopal Poojari,MS student in Robotics (directed research / capstone),,,yes
-alumni,16,Sharva Khandagale,MS student in Robotics (directed research / capstone),,,yes
-student,17,Keara Berlin,MS student in Robotics (capstone) -> Medtronic,,,yes
+alumni,13,Zhuoli Xie,MS student in Robotics (research volunteer),,,no
+student,14,Alex Berg,MS student in Robotics (capstone),,,yes
+student,15,Nitish Venugopal Poojari,MS student in Robotics (capstone),,,yes
+alumni,16,Sharva Khandagale,MS student in Robotics (capstone),,,yes
+student,17,Keara Berlin,MS student in Robotics (capstone),,,yes
+student,18,Danny Langan,MS student in Robotics (capstone),,,
 collaborator,1,Thomas Kaminsky,UG student in Math & Stats at Harvard University (2023),,,yes
 collaborator,2,JangHyeon Lee,MS student at Simon Fraser University (2023),,,yes
 collaborator,3,Revanth Krishna,UG student in Computer Engineering at Purdue University (REU 2023),,,yes
