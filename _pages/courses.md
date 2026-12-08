@@ -9,7 +9,7 @@ permalink: /courses/
 
 ## Courses
 
-<ul>
+<ul markdown="0">
 {% for c in site.data.courses %}
   {% capture label %}{% if c.code != nil and c.code != "" %}{{ c.code }} - {% endif %}{{ c.title }}{% endcapture %}
   <li>{% if c.term != nil and c.term != "" %}{{ c.term }} - {% endif %}{% if c.url != nil and c.url != "" %}<a href="{{ c.url }}">{{ label }}</a>{% else %}{{ label }}{% endif %}</li>
