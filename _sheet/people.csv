@@ -5,23 +5,23 @@ phd,2,Adam Imdieke,Ph.D. student in CS,images/teampic/adam_2.jpg,https://adamimd
 phd,3,Hanchen Cui,Ph.D. student in CS,images/teampic/hanchen.png,https://morning-star-7.github.io/,yes
 phd,4,Nirshal Chandra Sekar,Ph.D. student in CS (co-advised by Prof. Guy),images/teampic/nirshal.jpg,https://nirshalchandrasekar.github.io/,yes
 phd,5,Phineas Georgios Koutlas,Ph.D. student in CS (co-advised by Prof. Papanikolopoulos ),images/teampic/placeholder.svg,https://rpm-lab.github.io/team/,yes
-student,1,Ava Griffin,UG student (DFRACS program),,,yes
+alumni,1,Ava Griffin,UG student (DFRACS program),,,yes
 student,2,Keerthan Kamala Krishnamoorthy,UG student in CS&E (UROP),,,yes
-student,3,Charles Parece,UG student (researcher),,,yes
-student,4,Adil Arya,UG student in CS&E,,,yes
+alumni,3,Charles Parece,UG student (researcher),,,yes
+alumni,4,Adil Arya,UG student in CS&E -> MS Columbia University,,,yes
 student,5,Minghao Zou,UG student in CS&E (UROP),,,yes
 student,6,Pearl Jain,UG student in CS&E (UROP),,,yes
 student,7,Adit Kadepurkar,UG student in CS&E (UROP),,,yes
 student,8,Julian Byrne,UG student in CS&E (researcher),,,yes
-student,9,Tzu-Hsien Lee,MS student in Robotics (thesis),,,yes
-student,10,Pranay Junare,MS student in Robotics (thesis),,,yes
-student,11,Siddharth Senthilnathan,MS student in Robotics (directed research),,,yes
-student,12,Andrew Liao,MS student in Robotics (directed research / thesis),,,yes
-student,13,Zhuoli Xie,MS student in Robotics (research volunteer),,,yes
+alumni,9,Tzu-Hsien Lee,MS student in Robotics (thesis),,,yes
+alumni,10,Pranay Junare,MS student in Robotics (capstone),,,yes
+alumni,11,Siddharth Senthilnathan,MS student in Robotics (directed research),,,yes
+alumni,12,Andrew Liao,MS student in Robotics (thesis) -> Honeywell Aerospace,,,yes
+alumni,13,Zhuoli Xie,MS student in Robotics (research volunteer),,,yes
 student,14,Alex Berg,MS student in Robotics (directed research / capstone),,,yes
 student,15,Nitish Venugopal Poojari,MS student in Robotics (directed research / capstone),,,yes
-student,16,Sharva Khandagale,MS student in Robotics (directed research / capstone),,,yes
-student,17,Keara Berlin,MS student in Robotics (directed research),,,yes
+alumni,16,Sharva Khandagale,MS student in Robotics (directed research / capstone),,,yes
+student,17,Keara Berlin,MS student in Robotics (capstone) -> Medtronic,,,yes
 collaborator,1,Thomas Kaminsky,UG student in Math & Stats at Harvard University (2023),,,yes
 collaborator,2,JangHyeon Lee,MS student at Simon Fraser University (2023),,,yes
 collaborator,3,Revanth Krishna,UG student in Computer Engineering at Purdue University (REU 2023),,,yes
