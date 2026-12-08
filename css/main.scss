@@ -186,3 +186,30 @@ $tm-muted: #5c5c5c;
 .tm-alum-now { color: $tm-maroon; }
 .tm-h3-gap { margin-top: 28px; }
 .tm-phd-initials { width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; font-size: 64px; font-weight: 700; background: #F3E1E4; color: $tm-maroon; }
+
+/* ---------- Home page (option A) ---------- */
+.home-hero { position: relative; margin: 0; border-radius: 0; background: #222; }
+.home-hero .item img { width: 100%; height: auto; display: block; margin: 0; border-radius: 0; box-shadow: none; }
+.home-hero-scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(to top, rgba(0,0,0,.62), rgba(0,0,0,0)); pointer-events: none; }
+.home-hero-text { position: absolute; left: 48px; right: 48px; bottom: 44px; color: #fff; pointer-events: none; }
+.home-hero-text h1 { margin: 0; font-size: 44px; font-weight: 700; line-height: 1.1; color: #fff; }
+.home-hero-text p { margin: 8px 0 0; font-size: 19px; color: #fff; }
+.home-hero .carousel-indicators { bottom: 6px; }
+@media (max-width: 767px) {
+  .home-hero-text { left: 16px; right: 16px; bottom: 26px; }
+  .home-hero-text h1 { font-size: 24px; }
+  .home-hero-text p { font-size: 14px; }
+}
+.home-wrap { max-width: 1120px; padding-top: 36px; padding-bottom: 40px; }
+.home-lead { font-size: 22px; line-height: 1.45; margin-bottom: 18px; }
+.home-lead em { color: $tm-maroon; }
+#homeid ul { font-size: 16px; line-height: 1.6; }
+.home-cta { display: inline-block; margin: 6px 0 32px; padding: 11px 24px; border-radius: 999px; background: $tm-maroon; color: #fff !important; font-weight: 600; font-size: 16px; }
+.home-cta:hover { background: #5c0013; text-decoration: none; }
+.home-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #111; margin-bottom: 24px; }
+.home-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+.home-news h2 { margin: 0 0 4px; font-size: 22px; color: $tm-maroon; }
+.home-news-item { padding: 12px 0; border-bottom: 1px solid #ECE6E6; }
+.home-news-date { margin: 0 0 2px; font-size: 13px; font-weight: 700; color: $tm-maroon; }
+.home-news-text { margin: 0; font-size: 15px; line-height: 1.4; }
+.home-news-all { display: inline-block; margin-top: 12px; font-weight: 600; }
