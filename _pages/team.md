@@ -72,13 +72,6 @@ permalink: /team/
 </div>
 {% endif %}
 {% endif %}
-    {% if m.level == "ms" %}<span class="tm-tag tm-tag-ms">Master's</span>{% elsif m.level == "ug" %}<span class="tm-tag tm-tag-ug">Undergrad</span>{% endif %}
-    <p class="tm-student-name">{% if m.website != nil and m.website != "" %}<a href="{{ m.website }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</p>
-    {% if m.role != nil and m.role != "" %}<p class="tm-student-role">{{ m.role }}</p>{% endif %}
-  </div>
-{% endfor %}
-</div>
-{% endif %}
 
 {% if collaborators.size > 0 or past_collaborators.size > 0 %}
 <h2 class="tm-h2">Collaborators</h2>
