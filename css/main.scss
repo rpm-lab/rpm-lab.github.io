@@ -154,11 +154,11 @@ $tm-muted: #5c5c5c;
 .tm-eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: $tm-maroon; }
 
 .tm-director { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; margin-top: 20px; padding: 24px; background: #FBF6F0; border-radius: 12px; }
-.tm-director-photo { width: 150px; height: 150px; object-fit: cover; border-radius: 12px; }
+.tm-director-photo { width: 200px; height: 200px; object-fit: cover; border-radius: 10px; }
 .tm-director-name { margin: 4px 0; font-size: 28px; }
 .tm-director-role { margin: 0 0 8px; color: #4a4a4a; font-size: 16px; }
 
-.tm-phd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 24px; }
+.tm-phd-grid { display: grid; grid-template-columns: repeat(auto-fill, 200px); gap: 24px; }
 .tm-phd img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 10px; }
 .tm-phd h3 { margin: 0; font-size: 18px; }
 .tm-phd p { margin: 2px 0 4px; font-size: 14px; color: $tm-muted; }
