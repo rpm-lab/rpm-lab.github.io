@@ -1,4 +1,6 @@
 /**
+ * @OnlyCurrentDoc
+ *
  * Adds a "Website" menu to the lab spreadsheet.
  *
  * Website > Publish to website  sends the sheet to GitHub. The site updates
@@ -7,6 +9,9 @@
  *
  * Only the columns listed in TABS are sent. Other columns stay private.
  * The sheet itself stays private.
+ *
+ * @OnlyCurrentDoc limits the script to this one spreadsheet. It cannot
+ * see your other Google files.
  */
 
 const REPO = 'rpm-lab/rpm-lab.github.io';
