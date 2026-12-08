@@ -1,10 +1,32 @@
 <div class="home-news">
 <h2>News</h2>
-{% for article in site.data.news limit:5 %}
+<div class="home-news-list">
+{% for article in site.data.news limit:10 %}
 <div class="home-news-item">
   <p class="home-news-date">{{ article.date | date: "%d %b %Y" }}</p>
   <p class="home-news-text">{{ article.headline | markdownify | remove: "<p>" | remove: "</p>" }}</p>
 </div>
 {% endfor %}
+</div>
 <a class="home-news-all" href="{{ site.url }}{{ site.baseurl }}/allnews.html">See all news</a>
 </div>
+<script>
+/* On wide screens the news column is as tall as the left column.
+   Show only the news items that fit fully, so the column ends cleanly. */
+(function () {
+  function fit() {
+    var list = document.querySelector('.home-news-list');
+    if (!list) return;
+    var items = list.querySelectorAll('.home-news-item');
+    for (var i = 0; i < items.length; i++) items[i].style.display = '';
+    if (window.innerWidth < 992) return;
+    var bottom = list.getBoundingClientRect().bottom;
+    var hide = false;
+    for (var j = 0; j < items.length; j++) {
+      if (hide || items[j].getBoundingClientRect().bottom > bottom + 1) { hide = true; items[j].style.display = 'none'; }
+    }
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
+</script>
