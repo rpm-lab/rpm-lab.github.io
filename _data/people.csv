@@ -1,52 +1,52 @@
-group,order,name,role,photo,website
-director,1,Karthik Desingh,Assistant Professor,images/teampic/kdesingh_crop.jpg,https://karthikdesingh.com/
-phd,1,Xun Tu,Ph.D. student in CS,images/teampic/xun.jpg,https://tuxun1999.github.io/XunTu.github.io/
-phd,2,Adam Imdieke,Ph.D. student in CS,images/teampic/adam_2.jpg,https://adamimd.github.io/
-phd,3,Hanchen Cui,Ph.D. student in CS,images/teampic/hanchen.png,https://morning-star-7.github.io/
-phd,4,Nirshal Chandra Sekar,Ph.D. student in CS (co-advised by Prof. Guy),images/teampic/nirshal.jpg,https://nirshalchandrasekar.github.io/
-phd,5,Phineas Georgios Koutlas,Ph.D. student in CS (co-advised by Prof. Papanikolopoulos ),images/teampic/placeholder.svg,https://rpm-lab.github.io/team/
-student,1,Ava Griffin,UG student (DFRACS program),,
-student,2,Keerthan Kamala Krishnamoorthy,UG student in CS&E (UROP),,
-student,3,Charles Parece,UG student (researcher),,
-student,4,Adil Arya,UG student in CS&E,,
-student,5,Minghao Zou,UG student in CS&E (UROP),,
-student,6,Pearl Jain,UG student in CS&E (UROP),,
-student,7,Adit Kadepurkar,UG student in CS&E (UROP),,
-student,8,Julian Byrne,UG student in CS&E (researcher),,
-student,9,Tzu-Hsien Lee,MS student in Robotics (thesis),,
-student,10,Pranay Junare,MS student in Robotics (thesis),,
-student,11,Siddharth Senthilnathan,MS student in Robotics (directed research),,
-student,12,Andrew Liao,MS student in Robotics (directed research / thesis),,
-student,13,Zhuoli Xie,MS student in Robotics (research volunteer),,
-student,14,Alex Berg,MS student in Robotics (directed research / capstone),,
-student,15,Nitish Venugopal Poojari,MS student in Robotics (directed research / capstone),,
-student,16,Sharva Khandagale,MS student in Robotics (directed research / capstone),,
-student,17,Keara Berlin,MS student in Robotics (directed research),,
-collaborator,1,Thomas Kaminsky,UG student in Math & Stats at Harvard University (2023),,
-collaborator,2,JangHyeon Lee,MS student at Simon Fraser University (2023),,
-collaborator,3,Revanth Krishna,UG student in Computer Engineering at Purdue University (REU 2023),,
-collaborator,4,Duc Hoa Nguyen,UG student in Computer Engineering at UCLA (REU 2023),,
-alumni,1,Raj Surya,MS student in Robotics (capstone) -> Computer Vision Engineer at Topaz Lab,,
-alumni,2,Mohit Yadav,MS student in Robotics (capstone),,
-alumni,3,Nirshal Chandra Sekar,MS student in Robotics (thesis) -> Ph.D. University of Minnesota,images/teampic/nirshal.jpg,
-alumni,4,Fidan Mahmudova,MS student in Robotics (thesis),,
-alumni,5,Ryan Diaz,"UG student in CS&E (researcher, URS, UROP) -> Ph.D. Rice University",,
-alumni,6,Ryan Roche,"UG student in CS&E (Spot robot crew, summer 23', UROP) -> Software Engineer at US Bank",,
-alumni,7,Mason Hawver,UG student in CS&E (UROP) -> RTX Software Engineer,,
-alumni,8,Alireza Rezazadeh,Ph.D. student in ECE (co-advised by Prof. Changhyun Choi) -> Accenture’s Center for Advanced AI,images/teampic/alireza.jpeg,https://www.alireza.page/
-alumni,9,Guanang (Shirley) Su,Ph.D. student in CS,images/teampic/shirley.jpeg,https://xxs90.github.io/
-alumni,10,Bahaa Aldeeb,Research Staff -> Quanergy Solutions Inc.,images/teampic/bahaaaldeeb.jpeg,https://baldeeb.github.io/
-alumni,11,Michael Andrev,MS student in Computer Science (directed research),,
-alumni,12,Sahith Reddy Chada,MS student in Robotics (capstone) -> Research Engineer at Honda Research Institute,,
-alumni,13,Athreyi Badithela,"UG student in CS&E (researcher, UROP) -> Ph.D. University of Minnesota",,
-alumni,14,Chahyon Ku,MS student in Robotics (thesis) -> Ph.D. University of Michigan,,
-alumni,15,Carl Winge,MS student in Robotics (thesis) -> Contract engineer,,
-alumni,16,Nirmal Raj,MS student in Robotics (capstone) -> SDE at Amazon Web Services,,
-alumni,17,Amarachi Nzeukwu,MS student in Robotics (capstone) -> Data Platform Engineer at Voltaiq,,
-alumni,18,Miles Priebe,MS student in Robotics (capstone project) -> Software Engineer at Merlin Labs,,
-alumni,19,Aaron Fernandes,MS student in Robotics (capstone project),,
-alumni,20,Rhett Olson,"UG student in CS&E (Spot robot crew, summer 23')",,
-alumni,21,Benjamin Chu,"UG student in CS&E (Spot robot crew, summer 23')",,
-alumni,22,Amit Manicka,"UG student in CS&E (Spot robot crew, summer 23')",,
-alumni,23,Matt He,"UG student in CS&E (summer researcher, summer 23')",,
-alumni,24,Roman Woolery,"MS student in Robotics (capstone project, Fall 2022)",,
+group,order,name,role,photo,website,now,level
+director,1,Karthik Desingh,Assistant Professor,images/teampic/kdesingh_crop.jpg,https://karthikdesingh.com/,,
+phd,1,Xun Tu,Ph.D. student in CS,images/teampic/xun.jpg,https://tuxun1999.github.io/XunTu.github.io/,,
+phd,2,Adam Imdieke,Ph.D. student in CS,images/teampic/adam_2.jpg,https://adamimd.github.io/,,
+phd,3,Hanchen Cui,Ph.D. student in CS,images/teampic/hanchen.png,https://morning-star-7.github.io/,,
+phd,4,Nirshal Chandra Sekar,Ph.D. student in CS (co-advised by Prof. Guy),images/teampic/nirshal.jpg,https://nirshalchandrasekar.github.io/,,
+phd,5,Phineas Georgios Koutlas,Ph.D. student in CS (co-advised by Prof. Papanikolopoulos ),images/teampic/placeholder.svg,https://rpm-lab.github.io/team/,,
+student,1,Ava Griffin,UG student (DFRACS program),,,,ug
+student,2,Keerthan Kamala Krishnamoorthy,UG student in CS&E (UROP),,,,ug
+student,3,Charles Parece,UG student (researcher),,,,ug
+student,4,Adil Arya,UG student in CS&E,,,,ug
+student,5,Minghao Zou,UG student in CS&E (UROP),,,,ug
+student,6,Pearl Jain,UG student in CS&E (UROP),,,,ug
+student,7,Adit Kadepurkar,UG student in CS&E (UROP),,,,ug
+student,8,Julian Byrne,UG student in CS&E (researcher),,,,ug
+student,9,Tzu-Hsien Lee,MS student in Robotics (thesis),,,,ms
+student,10,Pranay Junare,MS student in Robotics (thesis),,,,ms
+student,11,Siddharth Senthilnathan,MS student in Robotics (directed research),,,,ms
+student,12,Andrew Liao,MS student in Robotics (directed research / thesis),,,,ms
+student,13,Zhuoli Xie,MS student in Robotics (research volunteer),,,,ms
+student,14,Alex Berg,MS student in Robotics (directed research / capstone),,,,ms
+student,15,Nitish Venugopal Poojari,MS student in Robotics (directed research / capstone),,,,ms
+student,16,Sharva Khandagale,MS student in Robotics (directed research / capstone),,,,ms
+student,17,Keara Berlin,MS student in Robotics (directed research),,,,ms
+collaborator,1,Thomas Kaminsky,UG student in Math & Stats at Harvard University (2023),,,,ug
+collaborator,2,JangHyeon Lee,MS student at Simon Fraser University (2023),,,,ms
+collaborator,3,Revanth Krishna,UG student in Computer Engineering at Purdue University (REU 2023),,,,ug
+collaborator,4,Duc Hoa Nguyen,UG student in Computer Engineering at UCLA (REU 2023),,,,ug
+alumni,1,Raj Surya,MS student in Robotics (capstone),,,Computer Vision Engineer at Topaz Lab,ms
+alumni,2,Mohit Yadav,MS student in Robotics (capstone),,,,ms
+alumni,3,Nirshal Chandra Sekar,MS student in Robotics (thesis),images/teampic/nirshal.jpg,,Ph.D. University of Minnesota,ms
+alumni,4,Fidan Mahmudova,MS student in Robotics (thesis),,,,ms
+alumni,5,Ryan Diaz,"UG student in CS&E (researcher, URS, UROP)",,,Ph.D. Rice University,ug
+alumni,6,Ryan Roche,"UG student in CS&E (Spot robot crew, summer 23', UROP)",,,Software Engineer at US Bank,ug
+alumni,7,Mason Hawver,UG student in CS&E (UROP),,,RTX Software Engineer,ug
+alumni,8,Alireza Rezazadeh,Ph.D. student in ECE (co-advised by Prof. Changhyun Choi),images/teampic/alireza.jpeg,https://www.alireza.page/,Accenture’s Center for Advanced AI,
+alumni,9,Guanang (Shirley) Su,Ph.D. student in CS,images/teampic/shirley.jpeg,https://xxs90.github.io/,,
+alumni,10,Bahaa Aldeeb,Research Staff,images/teampic/bahaaaldeeb.jpeg,https://baldeeb.github.io/,Quanergy Solutions Inc.,
+alumni,11,Michael Andrev,MS student in Computer Science (directed research),,,,ms
+alumni,12,Sahith Reddy Chada,MS student in Robotics (capstone),,,Research Engineer at Honda Research Institute,ms
+alumni,13,Athreyi Badithela,"UG student in CS&E (researcher, UROP)",,,Ph.D. University of Minnesota,ug
+alumni,14,Chahyon Ku,MS student in Robotics (thesis),,,Ph.D. University of Michigan,ms
+alumni,15,Carl Winge,MS student in Robotics (thesis),,,Contract engineer,ms
+alumni,16,Nirmal Raj,MS student in Robotics (capstone),,,SDE at Amazon Web Services,ms
+alumni,17,Amarachi Nzeukwu,MS student in Robotics (capstone),,,Data Platform Engineer at Voltaiq,ms
+alumni,18,Miles Priebe,MS student in Robotics (capstone project),,,Software Engineer at Merlin Labs,ms
+alumni,19,Aaron Fernandes,MS student in Robotics (capstone project),,,,ms
+alumni,20,Rhett Olson,"UG student in CS&E (Spot robot crew, summer 23')",,,,ug
+alumni,21,Benjamin Chu,"UG student in CS&E (Spot robot crew, summer 23')",,,,ug
+alumni,22,Amit Manicka,"UG student in CS&E (Spot robot crew, summer 23')",,,,ug
+alumni,23,Matt He,"UG student in CS&E (summer researcher, summer 23')",,,,ug
+alumni,24,Roman Woolery,"MS student in Robotics (capstone project, Fall 2022)",,,,ms

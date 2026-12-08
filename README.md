@@ -10,7 +10,7 @@ Most content lives in a private Google Sheet. Each tab fills one part of the sit
 
 | Sheet tab | Site page | Data file |
 | --- | --- | --- |
-| People | Team | `_data/people.csv` |
+| People | Team (groups: director, phd, student, collaborator, past_collaborator, alumni) | `_data/people.csv` |
 | Publications | Publications | `_data/publications.csv` |
 | News | Home page news box and All News | `_data/news.csv` |
 | Courses | Courses | `_data/courses.csv` |
