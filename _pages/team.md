@@ -92,7 +92,7 @@ permalink: /team/
 {% endif %}
 
 {% if alumni.size > 0 %}
-<h2 class="tm-h2">Alumni <span class="tm-count">{{ alumni.size }} past members</span></h2>
+<h2 class="tm-h2">Alumni</h2>
 <div class="tm-alumni" markdown="0">
 {% for m in alumni %}
   <p class="tm-alum"><span class="tm-alum-name">{% if m.website != nil and m.website != "" %}<a href="{{ m.website }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</span>{% if m.role != nil and m.role != "" %}<br/><span class="tm-alum-role">{{ m.role }}</span>{% endif %}{% if m.now != nil and m.now != "" %}<br/><span class="tm-alum-now">Now: {{ m.now }}</span>{% endif %}</p>
