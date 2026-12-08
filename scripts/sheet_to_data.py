@@ -203,7 +203,32 @@ def clean(tabs):
     return result
 
 
+def load_broken(out_dir):
+    path = os.path.join(out_dir, "broken_links.csv")
+    if not os.path.exists(path):
+        return set()
+    with open(path, newline="", encoding="utf-8") as f:
+        return {r["url"].strip() for r in csv.DictReader(f) if r.get("url")}
+
+
+def hide_broken(result, broken):
+    """Blank link cells, and unlink Markdown links, that the link check found broken."""
+    if not broken:
+        return
+    md = re.compile(r"\[([^\]]*)\]\(([^)\s]+)\)")
+    for items in result.values():
+        for item in items:
+            for k, v in item.items():
+                if not isinstance(v, str) or not v:
+                    continue
+                if v.strip() in broken:
+                    item[k] = ""
+                elif "](" in v:
+                    item[k] = md.sub(lambda m: m.group(1) if m.group(2) in broken else m.group(0), v)
+
+
 def write(result, out_dir):
+    hide_broken(result, load_broken(out_dir))
     changed = []
     for tab, items in result.items():
         name, cols, _ = TABS[tab]
