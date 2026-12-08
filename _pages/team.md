@@ -51,7 +51,6 @@ permalink: /team/
 {% for m in ms_students %}
   <div class="tm-student">
     {% if m.photo != nil and m.photo != "" %}<img class="tm-avatar" src="{% include asset_url.html path=m.photo %}" alt="{{ m.name }}" />{% else %}<div class="tm-avatar tm-initials tm-initials-{{ m.level }}" aria-hidden="true">{% include initials.html name=m.name %}</div>{% endif %}
-    {% if m.level == "ms" %}<span class="tm-tag tm-tag-ms">Master's</span>{% elsif m.level == "ug" %}<span class="tm-tag tm-tag-ug">Undergrad</span>{% endif %}
     <p class="tm-student-name">{% if m.website != nil and m.website != "" %}<a href="{{ m.website }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</p>
     {% if m.role != nil and m.role != "" %}<p class="tm-student-role">{{ m.role }}</p>{% endif %}
   </div>
@@ -64,7 +63,6 @@ permalink: /team/
 {% for m in other_students %}
   <div class="tm-student">
     {% if m.photo != nil and m.photo != "" %}<img class="tm-avatar" src="{% include asset_url.html path=m.photo %}" alt="{{ m.name }}" />{% else %}<div class="tm-avatar tm-initials tm-initials-{{ m.level }}" aria-hidden="true">{% include initials.html name=m.name %}</div>{% endif %}
-    {% if m.level == "ms" %}<span class="tm-tag tm-tag-ms">Master's</span>{% elsif m.level == "ug" %}<span class="tm-tag tm-tag-ug">Undergrad</span>{% endif %}
     <p class="tm-student-name">{% if m.website != nil and m.website != "" %}<a href="{{ m.website }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</p>
     {% if m.role != nil and m.role != "" %}<p class="tm-student-role">{{ m.role }}</p>{% endif %}
   </div>
