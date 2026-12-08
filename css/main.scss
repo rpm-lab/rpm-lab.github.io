@@ -213,3 +213,15 @@ $tm-muted: #5c5c5c;
 .home-news-date { margin: 0 0 2px; font-size: 13px; font-weight: 700; color: $tm-maroon; }
 .home-news-text { margin: 0; font-size: 15px; line-height: 1.4; }
 .home-news-all { display: inline-block; margin-top: 12px; font-weight: 600; }
+
+/* Home: the news column ends where the left column (video) ends */
+@media (min-width: 992px) {
+  .home-wrap > .row { display: flex; }
+  .home-wrap > .row::before, .home-wrap > .row::after { display: none; }
+  #newsid { position: relative; }
+  #newsid .home-news { position: absolute; top: 0; bottom: 0; left: 15px; right: 15px; display: flex; flex-direction: column; }
+  .home-news-list { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .home-news-list .home-news-item:last-child { border-bottom: 0; }
+  .home-news-all { margin-top: 8px; }
+  #homeid > :last-child, .home-video:last-child { margin-bottom: 0; }
+}
