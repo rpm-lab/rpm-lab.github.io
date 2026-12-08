@@ -1,13 +1,20 @@
 name: Sync content from spreadsheet
 
-# Reads the private lab spreadsheet through the Google Sheets API and
-# updates the CSV files in _data/. GitHub Pages rebuilds the site when
-# this workflow pushes a change. See README.md for the one-time setup.
+# Turns the spreadsheet into the CSV files in _data/ that the pages use.
+#
+# Normal use: the "Website > Publish to website" menu in the Google Sheet
+# writes the tabs to _sheet/. That push starts this workflow.
+#
+# Optional: if the SHEET_ID and GOOGLE_SERVICE_ACCOUNT_JSON secrets are set,
+# "Run workflow" reads the sheet directly through a Google service account.
+#
+# See README.md for setup.
 
 on:
-  schedule:
-    - cron: "0 11 * * *"   # every day at 11:00 UTC (5 or 6 AM in Minnesota)
-  workflow_dispatch:        # "Run workflow" button on the Actions tab
+  push:
+    branches: [gh-pages]
+    paths: ["_sheet/**"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -35,11 +42,14 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           SHEET_ID: ${{ secrets.SHEET_ID }}
         run: |
-          if [ -z "$SHEET_ID" ] || [ -z "$GOOGLE_SERVICE_ACCOUNT_JSON" ]; then
-            echo "::error::Add the SHEET_ID and GOOGLE_SERVICE_ACCOUNT_JSON secrets first. See README.md."
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$SHEET_ID" ] && [ -n "$GOOGLE_SERVICE_ACCOUNT_JSON" ]; then
+            python scripts/sheet_to_data.py --sheet-id "$SHEET_ID"
+          elif [ -d _sheet ]; then
+            python scripts/sheet_to_data.py --csv-dir _sheet
+          else
+            echo "::error::Nothing to read. Use Website > Publish to website in the Google Sheet first. See README.md."
             exit 1
           fi
-          python scripts/sheet_to_data.py --sheet-id "$SHEET_ID"
 
       - name: Commit changes
         id: commit

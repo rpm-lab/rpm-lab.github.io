@@ -2,8 +2,13 @@
 """Turn the lab content spreadsheet into CSV files in _data/.
 
 Usage:
+  python scripts/sheet_to_data.py --csv-dir _sheet
   python scripts/sheet_to_data.py --xlsx path/to/lab_website_content.xlsx
   python scripts/sheet_to_data.py --sheet-id <Google Sheet ID>
+
+With --csv-dir the tabs are read from <tab>.csv files, such as
+_sheet/people.csv. The "Publish to website" button in the Google Sheet
+writes those files (see scripts/google-apps-script/).
 
 With --sheet-id the sheet is read through the Google Sheets API using a
 service account. The key is read from the GOOGLE_SERVICE_ACCOUNT_JSON
@@ -56,6 +61,16 @@ def read_xlsx(path):
     import openpyxl
     wb = openpyxl.load_workbook(path, data_only=True)
     return {ws.title: [[cell_text(c) for c in row] for row in ws.iter_rows(values_only=True)] for ws in wb}
+
+
+def read_csv_dir(path):
+    out = {}
+    for tab in TABS:
+        f = os.path.join(path, tab.lower() + ".csv")
+        if os.path.exists(f):
+            with open(f, newline="", encoding="utf-8") as fh:
+                out[tab] = [[cell_text(c) for c in row] for row in csv.reader(fh)]
+    return out
 
 
 def read_google(sheet_id):
@@ -181,12 +196,18 @@ def write(result, out_dir):
 def main():
     ap = argparse.ArgumentParser()
     src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--csv-dir")
     src.add_argument("--xlsx")
     src.add_argument("--sheet-id")
     ap.add_argument("--out", default=DATA_DIR)
     a = ap.parse_args()
     try:
-        tabs = read_xlsx(a.xlsx) if a.xlsx else read_google(a.sheet_id.strip())
+        if a.csv_dir:
+            tabs = read_csv_dir(a.csv_dir)
+        elif a.xlsx:
+            tabs = read_xlsx(a.xlsx)
+        else:
+            tabs = read_google(a.sheet_id.strip())
         result = clean(tabs)
     except SheetError as e:
         print("The spreadsheet has problems. Nothing was changed.\n" + str(e), file=sys.stderr)
