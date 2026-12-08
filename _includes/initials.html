@@ -1,0 +1,1 @@
+{%- assign _parts = include.name | strip | split: " " -%}{{ _parts.first | slice: 0 | upcase }}{% if _parts.size > 1 %}{{ _parts.last | slice: 0 | upcase }}{% endif %}

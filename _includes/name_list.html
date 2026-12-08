@@ -1,5 +1,0 @@
-<ul class="simple-list" markdown="0">
-{% for member in include.members %}
-  <li><strong>{% if member.website != nil and member.website != "" %}<a href="{{ member.website }}">{{ member.name }}</a>{% else %}{{ member.name }}{% endif %}</strong>{% if member.role != nil and member.role != "" %}: {{ member.role }}{% endif %}</li>
-{% endfor %}
-</ul>

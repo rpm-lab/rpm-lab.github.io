@@ -38,7 +38,30 @@ TABS = {
     "Positions": ("positions", ["title", "apply_link", "description", "open"], ["title"]),
     "Carousel": ("carousel", ["image", "caption", "show"], ["image"]),
 }
-GROUPS = ["director", "phd", "student", "collaborator", "alumni"]
+GROUPS = ["director", "phd", "student", "collaborator", "past_collaborator", "alumni"]
+# Extra columns worked out from the sheet, written after the sheet's own.
+DERIVED = {"People": ["now", "level"]}
+
+
+def person_extras(item):
+    """Split "role -> where they went" and tag students as ms or ug."""
+    role = item["role"]
+    now = ""
+    for arrow in ("->", "→"):
+        if arrow in role:
+            role, now = (x.strip() for x in role.split(arrow, 1))
+            break
+    item["role"], item["now"] = role, now
+    # The placeholder picture means "no photo", so initials show instead.
+    if item["photo"].strip().lower().endswith("placeholder.svg"):
+        item["photo"] = ""
+    r = role.lower()
+    if r.startswith(("ms", "m.s", "master")):
+        item["level"] = "ms"
+    elif r.startswith(("ug", "undergrad", "b.s", "bs ")):
+        item["level"] = "ug"
+    else:
+        item["level"] = ""
 # A sync that would shrink these tabs to nothing is almost surely a mistake.
 MUST_NOT_BE_EMPTY = ["People", "Publications", "News"]
 
@@ -150,10 +173,11 @@ def clean(tabs):
                 if "open" in item and not yes(item["open"] or "yes"):
                     continue
                 if tab == "People":
-                    item["group"] = item["group"].lower()
+                    item["group"] = re.sub(r"[\s-]+", "_", item["group"].strip().lower())
                     if item["group"] not in GROUPS:
                         raise SheetError(f"{where}: group must be one of {', '.join(GROUPS)}.")
                     item["_sort"] = (GROUPS.index(item["group"]), to_int(item["order"], where, 9999), n)
+                    person_extras(item)
                 elif tab == "Publications":
                     item["year"] = str(to_int(item["year"], where))
                     item["_sort"] = (-int(item["year"]), n)
@@ -183,7 +207,7 @@ def write(result, out_dir):
     changed = []
     for tab, items in result.items():
         name, cols, _ = TABS[tab]
-        cols = [c for c in cols if c not in ("show", "open")]
+        cols = [c for c in cols if c not in ("show", "open")] + DERIVED.get(tab, [])
         path = os.path.join(out_dir, f"{name}.csv")
         with open(path, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")

@@ -142,3 +142,47 @@ firstp {
 .pub-table td { vertical-align: middle; }
 .pub-table .pub-image { text-align: center; width: 320px; }
 .pub-table .pub-image img { max-width: 100%; height: auto; }
+
+/* ---------- Team page ---------- */
+$tm-maroon: #7A0019;
+$tm-muted: #5c5c5c;
+.team-title { margin-top: 10px; }
+.tm-h2 { color: $tm-maroon; border-bottom: 2px solid $tm-maroon; padding-bottom: 6px; margin: 40px 0 18px; }
+.tm-h3 { font-size: 17px; font-weight: 700; margin: 18px 0 10px; color: #333; }
+.tm-count { font-size: 14px; color: $tm-muted; font-weight: 400; margin-left: 8px; }
+.tm-link { font-weight: 600; }
+.tm-eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: $tm-maroon; }
+
+.tm-director { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; margin-top: 20px; padding: 24px; background: #FBF6F0; border-radius: 12px; }
+.tm-director-photo { width: 200px; height: 200px; object-fit: cover; border-radius: 10px; }
+.tm-director-name { margin: 4px 0; font-size: 28px; }
+.tm-director-role { margin: 0 0 8px; color: #4a4a4a; font-size: 16px; }
+
+.tm-phd-grid { display: grid; grid-template-columns: repeat(auto-fill, 200px); gap: 24px; }
+.tm-phd img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 10px; }
+.tm-phd h3 { margin: 0; font-size: 18px; }
+.tm-phd p { margin: 2px 0 4px; font-size: 14px; color: $tm-muted; }
+
+.tm-student-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 16px; }
+.tm-student { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 16px 10px; border-radius: 12px; background: #FBF8F6; }
+.tm-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; margin-bottom: 8px; }
+.tm-initials { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 28px; background: #EFE7E8; color: $tm-maroon; }
+.tm-initials-ms { background: #F3E1E4; color: $tm-maroon; }
+.tm-initials-ug { background: #FFF0C2; color: #6B4E00; }
+.tm-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+.tm-tag-ms { background: $tm-maroon; color: #fff; }
+.tm-tag-ug { background: #FFCC33; color: #3d2c00; }
+.tm-student-name { margin: 0; font-size: 15px; font-weight: 600; }
+.tm-student-role { margin: 2px 0 0; font-size: 13px; color: $tm-muted; line-height: 1.35; }
+
+.tm-collab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.tm-collab { padding: 10px 14px; border: 1px solid #ECE6E6; border-radius: 10px; }
+.tm-collab-past .tm-collab { background: #FAFAFA; }
+
+.tm-alumni { columns: 4 210px; column-gap: 28px; }
+.tm-alum { break-inside: avoid; margin: 0 0 12px; font-size: 13px; line-height: 1.4; }
+.tm-alum-name { font-weight: 700; }
+.tm-alum-role { color: $tm-muted; }
+.tm-alum-now { color: $tm-maroon; }
+.tm-h3-gap { margin-top: 28px; }
+.tm-phd-initials { width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; font-size: 64px; font-weight: 700; background: #F3E1E4; color: $tm-maroon; }
