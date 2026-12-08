@@ -10,7 +10,7 @@ permalink: /publications/
 {% assign by_year = site.data.publications | group_by: "year" %}
 {% for group in by_year %}
 ### {{ group.name }}
-<table class="pub-table">
+<table class="pub-table" markdown="0">
 {% for pub in group.items %}
 <tr>
   <td class="pub-image">

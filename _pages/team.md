@@ -26,7 +26,7 @@ permalink: /team/
 
 {% if students.size > 0 %}
 ### Master and Bachelor Students
-<ul class="simple-list onecol-inline">
+<ul class="simple-list onecol-inline" markdown="0">
 {% for member in students %}
   <li>
     <span class="student-name">{{ member.name }}</span>
