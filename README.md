@@ -29,6 +29,16 @@ The **Sync content from spreadsheet** run on the **Actions** tab turns red and i
 Photos and images still live in the repo (for example `images/teampic/` and `images/publications/`).
 Upload new ones there, or use a full image URL in the sheet.
 
+### Monthly link check
+
+On the 1st of each month, the **Monthly link check** workflow tests every link and image from the sheet.
+- A link that is clearly broken (missing file, 404 or 410, or a site that no longer exists) is hidden on the site.
+  The sheet is not changed. The link comes back by itself once it works again.
+- Sites that block automated checks (for example with 403) are only reported, never hidden.
+- Results go to one GitHub issue named "Broken links on the website", which notifies you. It closes when all links work.
+
+You can run it any time from **Actions > Monthly link check > Run workflow**.
+
 ### One-time setup (about 5 minutes)
 
 **1. Make a GitHub token.**

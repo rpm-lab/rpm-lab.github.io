@@ -1,0 +1,62 @@
+name: Monthly link check
+
+# Checks every link and image from the spreadsheet once a month.
+# Broken ones are hidden on the site and listed in a GitHub issue.
+# See scripts/check_links.py for the rules.
+
+on:
+  schedule:
+    - cron: "0 14 1 * *"   # the 1st of every month, 14:00 UTC (8 or 9 AM in Minnesota)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: sync-sheet
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install openpyxl
+
+      - name: Check links
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NOTIFY_USERS: desinghkar
+        run: python scripts/check_links.py
+
+      - name: Hide broken links and rebuild data
+        run: |
+          if [ -d _sheet ]; then python scripts/sheet_to_data.py --csv-dir _sheet; fi
+
+      - name: Commit changes
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain -- _data)" ]; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data
+          git commit -m "Monthly link check: update hidden links"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Request a GitHub Pages build
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request skipped."
