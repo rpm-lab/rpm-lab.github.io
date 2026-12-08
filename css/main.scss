@@ -137,3 +137,8 @@ firstp {
   flex: 1 1 auto;
   min-width: 0;
 }
+/* Publications table (rendered from _data/publications.csv) */
+.pub-table { border-collapse: separate; border-spacing: 10px; font-family: "Arial", Courier, monospace; font-size: 15px; }
+.pub-table td { vertical-align: middle; }
+.pub-table .pub-image { text-align: center; width: 320px; }
+.pub-table .pub-image img { max-width: 100%; height: auto; }

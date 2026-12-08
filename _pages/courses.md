@@ -5,24 +5,13 @@ excerpt: "RPM Lab -- Courses."
 sitemap: false
 permalink: /courses/
 ---
-
+{% comment %}Content comes from _data/courses.csv, which is synced from the "Courses" tab of the lab spreadsheet.{% endcomment %}
 
 ## Courses
 
-- Fall 2025 - [CSCI5561 - Computer Vision]()
-- Spring 2025 - [CSCI5551 - Introduction to Intelligent Robotic Systems](https://rpm-lab.github.io/CSCI5551-Spr25/)
-- Fall 2024 - [CSCI5980 - Deep Rob: Deep Learning for Robot Manipulation](https://rpm-lab.github.io/CSCI5980-F24-DeepRob/)
-- Spring 2024 - [CSCI5551 - Introduction to Intelligent Robotic Systems](https://rpm-lab.github.io/CSCI5551-Spr24/)
-- Fall 2023 - [CSCI5551 - Introduction to Intelligent Robotic Systems](https://rpm-lab.github.io/CSCI5551-Fall23-S2/)
-- Spring 2023 - [CSCI5980 - Deep Rob:Deep Learning for Robot Perception and Manipulation](https://rpm-lab.github.io/CSCI5980-Spr23-DeepRob/)
-
-
-
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
+<ul>
+{% for c in site.data.courses %}
+  {% capture label %}{% if c.code != nil and c.code != "" %}{{ c.code }} - {% endif %}{{ c.title }}{% endcapture %}
+  <li>{% if c.term != nil and c.term != "" %}{{ c.term }} - {% endif %}{% if c.url != nil and c.url != "" %}<a href="{{ c.url }}">{{ label }}</a>{% else %}{{ label }}{% endif %}</li>
+{% endfor %}
+</ul>

@@ -1,0 +1,64 @@
+name: Sync content from spreadsheet
+
+# Reads the private lab spreadsheet through the Google Sheets API and
+# updates the CSV files in _data/. GitHub Pages rebuilds the site when
+# this workflow pushes a change. See README.md for the one-time setup.
+
+on:
+  schedule:
+    - cron: "0 11 * * *"   # every day at 11:00 UTC (5 or 6 AM in Minnesota)
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-sheet
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install google-auth requests openpyxl
+
+      - name: Read spreadsheet into _data
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+        run: |
+          if [ -z "$SHEET_ID" ] || [ -z "$GOOGLE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::Add the SHEET_ID and GOOGLE_SERVICE_ACCOUNT_JSON secrets first. See README.md."
+            exit 1
+          fi
+          python scripts/sheet_to_data.py --sheet-id "$SHEET_ID"
+
+      - name: Commit changes
+        id: commit
+        run: |
+          if git diff --quiet -- _data; then
+            echo "No content changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data
+          git commit -m "Update site content from spreadsheet"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # Pages usually rebuilds on its own after the push. This asks for a
+      # build too, in case the push from this workflow did not trigger one.
+      - name: Request a GitHub Pages build
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request skipped."

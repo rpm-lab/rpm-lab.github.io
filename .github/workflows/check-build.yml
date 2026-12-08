@@ -1,0 +1,27 @@
+name: Check site builds
+
+# Builds the site the same way GitHub Pages does, so broken pages show up
+# on a pull request before they reach the live site.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with Jekyll (GitHub Pages)
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Show page sizes
+        run: |
+          for f in index.html team/index.html publications/index.html courses/index.html vacancies.html allnews.html; do
+            printf "%-28s %s bytes\n" "$f" "$(sudo wc -c < "_site/$f")"
+          done
