@@ -52,6 +52,9 @@ def person_extras(item):
             role, now = (x.strip() for x in role.split(arrow, 1))
             break
     item["role"], item["now"] = role, now
+    # The placeholder picture means "no photo", so initials show instead.
+    if item["photo"].strip().lower().endswith("placeholder.svg"):
+        item["photo"] = ""
     r = role.lower()
     if r.startswith(("ms", "m.s", "master")):
         item["level"] = "ms"

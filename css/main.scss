@@ -184,3 +184,5 @@ $tm-muted: #5c5c5c;
 .tm-alum-name { font-weight: 700; }
 .tm-alum-role { color: $tm-muted; }
 .tm-alum-now { color: $tm-maroon; }
+.tm-h3-gap { margin-top: 28px; }
+.tm-phd-initials { width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; font-size: 64px; font-weight: 700; background: #F3E1E4; color: $tm-maroon; }
