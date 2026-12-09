@@ -141,7 +141,7 @@ firstp {
 .pub-table { border-collapse: separate; border-spacing: 10px; font-family: "Arial", Courier, monospace; font-size: 15px; }
 .pub-table td { vertical-align: middle; }
 .pub-table .pub-image { text-align: center; width: 320px; }
-.pub-table .pub-image img { max-width: 100%; height: auto; }
+.pub-table .pub-image img { max-width: 100%; height: auto; border-radius: 0; }
 
 /* ---------- Team page ---------- */
 $tm-maroon: #7A0019;
@@ -225,3 +225,6 @@ $tm-muted: #5c5c5c;
   .home-news-all { margin-top: 8px; }
   #homeid > :last-child, .home-video:last-child { margin-bottom: 0; }
 }
+
+/* Team page: names use the same dark maroon as the section headings */
+#team .tm-director-name, #team .tm-phd h3 { color: $tm-maroon; }
