@@ -24,6 +24,9 @@ sass:
 markdown: kramdown
 highlighter: rouge
 lsi: false
+# Team page: show the Collaborators section (true or false)
+show_collaborators: false
+
 excerpt_separator: "\n\n"
 incremental: false
 
