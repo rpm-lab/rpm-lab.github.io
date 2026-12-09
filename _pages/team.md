@@ -71,7 +71,8 @@ permalink: /team/
 {% endif %}
 {% endif %}
 
-{% if collaborators.size > 0 or past_collaborators.size > 0 %}
+{% comment %}The Collaborators section is hidden for now. Set show_collaborators: true in _config.yml to bring it back.{% endcomment %}
+{% if site.show_collaborators %}{% if collaborators.size > 0 or past_collaborators.size > 0 %}
 <h2 class="tm-h2">Collaborators</h2>
 {% if collaborators.size > 0 %}
 <h3 class="tm-h3">Active</h3>
@@ -89,7 +90,7 @@ permalink: /team/
 {% endfor %}
 </div>
 {% endif %}
-{% endif %}
+{% endif %}{% endif %}
 
 {% if alumni.size > 0 %}
 <h2 class="tm-h2">Alumni</h2>
